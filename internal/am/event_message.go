@@ -134,3 +134,42 @@ func (e eventMessage) Ack() error                { return e.msg.Ack() }
 func (e eventMessage) NAck() error               { return e.msg.NAck() }
 func (e eventMessage) Extend() error             { return e.msg.Extend() }
 func (e eventMessage) Kill() error               { return e.msg.Kill() }
+
+type eventMsgHandler struct {
+	reg     registry.Registry
+	handler ddd.EventHandler[ddd.Event]
+}
+
+func NewEventMessageHandler(reg registry.Registry, handler ddd.EventHandler[ddd.Event]) RawMessageHandler {
+	return eventMsgHandler{
+		reg:     reg,
+		handler: handler,
+	}
+}
+
+func (h eventMsgHandler) HandleMessage(ctx context.Context, msg IncomingRawMessage) error {
+	var eventData EventMessageData
+
+	err := proto.Unmarshal(msg.Data(), &eventData)
+	if err != nil {
+		return err
+	}
+
+	eventName := msg.MessageName()
+
+	payload, err := h.reg.Deserialize(eventName, eventData.GetPayload())
+	if err != nil {
+		return err
+	}
+
+	eventMsg := eventMessage{
+		id:         msg.ID(),
+		name:       eventName,
+		payload:    payload,
+		metadata:   eventData.Metadata.AsMap(),
+		occurredAt: eventData.OccurredAt.AsTime(),
+		msg:        msg,
+	}
+
+	return h.handler.HandleEvent(ctx, eventMsg)
+}

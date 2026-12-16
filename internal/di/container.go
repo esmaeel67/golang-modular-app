@@ -69,7 +69,7 @@ func (c *container) AddScoped(key string, fn DepFactoryFunc) {
 }
 
 func (c *container) Scoped(ctx context.Context) context.Context {
-	return context.WithValue(ctx, containerKey, c.Scoped())
+	return context.WithValue(ctx, containerKey, c.scoped())
 }
 
 func (c *container) Get(key string) any {
