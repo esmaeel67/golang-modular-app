@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/esmaeel67/golang-modular-app/baskets/internal/domain"
+	"github.com/esmaeel67/golang-modular-app/internal/postgres"
 	"github.com/jackc/pgconn"
 	"github.com/jackc/pgerrcode"
 	"github.com/stackus/errors"
@@ -13,13 +14,13 @@ import (
 
 type ProductCacheRepository struct {
 	tableName string
-	db        *sql.DB
+	db        postgres.DB
 	fallback  domain.ProductRepository
 }
 
 var _ domain.ProductCacheRepository = (*ProductCacheRepository)(nil)
 
-func NewProductCacheRepository(tableName string, db *sql.DB, fallback domain.ProductRepository) ProductCacheRepository {
+func NewProductCacheRepository(tableName string, db postgres.DB, fallback domain.ProductRepository) ProductCacheRepository {
 	return ProductCacheRepository{
 		tableName: tableName,
 		db:        db,
