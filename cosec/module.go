@@ -185,7 +185,7 @@ func startOutboxProcessor(ctx context.Context, container di.Container) {
 	go func() {
 		err := outboxProcessor.Start(ctx)
 		if err != nil {
-			loggerPkg.Error(logger.OutboxProcessor, logger.Error, err.Error(), nil)
+			loggerPkg.Error(logger.COSEC, logger.OutboxProcessor, err.Error(), nil)
 		}
 	}()
 }
