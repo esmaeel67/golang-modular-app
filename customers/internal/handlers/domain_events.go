@@ -15,8 +15,17 @@ type domainHandlers[T ddd.AggregateEvent] struct {
 
 var _ ddd.EventHandler[ddd.AggregateEvent] = (*domainHandlers[ddd.AggregateEvent])(nil)
 
-func RegisterDomainEventHandlers(eventHandlers ddd.EventHandler[ddd.AggregateEvent], domainSubscriber ddd.EventSubscriber[ddd.AggregateEvent]) {
-	domainSubscriber.Subscribe(eventHandlers,
+func NewDomainEventHandlers(publisher am.MessagePublisher[ddd.Event]) ddd.EventHandler[ddd.AggregateEvent] {
+	return &domainHandlers[ddd.AggregateEvent]{
+		publisher: publisher,
+	}
+}
+
+func RegisterDomainEventHandlers(
+	subscriber ddd.EventSubscriber[ddd.AggregateEvent],
+	eventHandlers ddd.EventHandler[ddd.AggregateEvent],
+) {
+	subscriber.Subscribe(eventHandlers,
 		domain.CustomerRegisteredEvent,
 		domain.CustomerSmsChangedEvent,
 		domain.CustomerEnabledEvent,
