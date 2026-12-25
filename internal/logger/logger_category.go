@@ -23,8 +23,6 @@ const (
 	Search          Category = "Search"
 	Stream          Category = "Stream"
 	COSEC           Category = "COSEC"
-
-	OutboxProcessor Category = "OutboxProcessor"
 )
 
 const (
@@ -141,7 +139,8 @@ const (
 	HandleReply   SubCategory = "HandleReply"
 	HandleCommand SubCategory = "HandleCommand"
 
-	Error SubCategory = "Error"
+	Error           SubCategory = "Error"
+	OutboxProcessor SubCategory = "OutboxProcessor"
 )
 
 const (

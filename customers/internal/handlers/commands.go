@@ -19,12 +19,12 @@ func NewCommandHandlers(app application.App) ddd.CommandHandler[ddd.Command] {
 	}
 }
 
-func RegisterCommandHandlers(subscriber am.CommandSubscriber, handlers ddd.CommandHandler[ddd.Command]) error {
-	cmdMsgHandler := am.CommandMessageHandlerFunc(func(ctx context.Context, msg am.IncomingCommandMessage) (ddd.Reply, error) {
-		return handlers.HandleCommand(ctx, msg)
-	})
+func RegisterCommandHandlers(subscriber am.RawMessageSubscriber, handlers am.RawMessageHandler) error {
+	// cmdMsgHandler := am.CommandMessageHandlerFunc(func(ctx context.Context, msg am.IncomingCommandMessage) (ddd.Reply, error) {
+	// 	return handlers.HandleCommand(ctx, msg)
+	// })
 
-	return subscriber.Subscribe(customerspb.CommandChannel, cmdMsgHandler, am.MessageFilter{
+	return subscriber.Subscribe(customerspb.CommandChannel, handlers, am.MessageFilter{
 		customerspb.AuthorizeCustomerCommand,
 	}, am.GroupName("customer-commands"))
 }
