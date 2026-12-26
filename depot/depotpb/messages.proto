@@ -4,7 +4,13 @@ package depotpb;
 
 option go_package = "github.com/esmaeel67/golang-modular-app/depot/depotpb";
 
+// Event
+message ShoppingListCompleted {
+  string id=1;
+  string order_id=2;
+}
 
+// Commands
 message CreateShoppingList {
   message Item {
     string product_id=1;

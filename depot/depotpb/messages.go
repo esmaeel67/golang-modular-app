@@ -6,6 +6,9 @@ import (
 )
 
 const (
+	ShoppingListAggregateChannel = "mallbots.depot.event.ShoppingList"
+	ShoppingListCompletedEvent   = "depotapi.ShoppingListCompleted"
+
 	CommandChannel = "mallbots.depot.commands"
 
 	CreateShoppingListCommand = "depotapi.CreateShoppingListCommand"
@@ -18,12 +21,32 @@ const (
 func Registrations(reg registry.Registry) (err error) {
 	serde := serdes.NewProtoSerde(reg)
 
+	if err = serde.Register(&ShoppingListCompleted{}); err != nil {
+		return err
+	}
 	if err = serde.Register(&CreateShoppingList{}); err != nil {
+		return err
+	}
+
+	if err = serde.Register(&CancelShoppingList{}); err != nil {
+		return err
+	}
+	if err = serde.Register(&InitiateShopping{}); err != nil {
+		return err
+	}
+
+	if err = serde.Register(&CreatedShoppingList{}); err != nil {
 		return err
 	}
 	return
 }
 
+// Events
+func (*ShoppingListCompleted) Key() string {
+	return ShoppingListCompletedEvent
+}
+
+// func (*Shop)
 // commands
 func (*CreateShoppingList) Key() string {
 	return CreateShoppingListCommand
